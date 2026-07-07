@@ -40,7 +40,7 @@ public final class ChestProtect extends JavaPlugin {
                 this
         ));
 
-        ChestProtectCommand chestProtectCommand = new ChestProtectCommand(chestProtectService);
+        ChestProtectCommand chestProtectCommand = new ChestProtectCommand(chestProtectService, configService, this);
         Objects.requireNonNull(getCommand("chestprotect")).setExecutor(chestProtectCommand);
         Objects.requireNonNull(getCommand("chestprotect")).setTabCompleter(chestProtectCommand);
 

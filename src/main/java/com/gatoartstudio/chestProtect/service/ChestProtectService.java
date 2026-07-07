@@ -177,6 +177,17 @@ public final class ChestProtectService {
         return chest.getPersistentDataContainer().get(key, PersistentDataType.STRING);
     }
 
+    public void saveChests() {
+        chestStorage.save(new ArrayList<>(chestsProtect.values()));
+    }
+
+    public void reloadChests() {
+        chestsProtect.clear();
+        for (ChestModel model : chestStorage.load()) {
+            chestsProtect.put(model.getId(), model);
+        }
+    }
+
     public @Nullable String getChestData(DoubleChest doubleChest, NamespacedKey key) {
         Chest left = (Chest) doubleChest.getLeftSide();
         Chest right = (Chest) doubleChest.getRightSide();

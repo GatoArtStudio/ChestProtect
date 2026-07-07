@@ -4,6 +4,7 @@ import com.gatoartstudio.chestProtect.helper.ChestHelper;
 import com.gatoartstudio.chestProtect.helper.ComponentHelper;
 import com.gatoartstudio.chestProtect.model.ChestModel;
 import com.gatoartstudio.chestProtect.service.ChestProtectService;
+import com.gatoartstudio.chestProtect.service.ConfigService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
@@ -14,6 +15,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -23,9 +26,13 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
     private static final TextColor YELLOW = TextColor.color(0xFFE600);
 
     private final ChestProtectService chestProtectService;
+    private final ConfigService configService;
+    private final JavaPlugin plugin;
 
-    public ChestProtectCommand(ChestProtectService chestProtectService) {
+    public ChestProtectCommand(ChestProtectService chestProtectService, ConfigService configService, JavaPlugin plugin) {
         this.chestProtectService = chestProtectService;
+        this.configService = configService;
+        this.plugin = plugin;
     }
 
     @Override
@@ -73,7 +80,7 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
                             .filter(id -> id.contains(filter))
                             .toList();
                 }
-                case "admin" -> List.of("info", "remove", "list", "count");
+                case "admin" -> List.of("info", "remove", "list", "count", "save", "reload");
                 default -> List.of();
             };
         }
@@ -88,6 +95,7 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
                             .toList();
                 }
                 case "list", "count" -> getOnlinePlayerNames();
+                case "save", "reload" -> List.of("chests", "config", "all");
                 default -> List.of();
             };
         }
@@ -287,7 +295,7 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length < 2) {
-            player.sendMessage(Component.text("Uso: /cp admin <info|remove|list|count> [argumentos]").color(RED));
+            player.sendMessage(Component.text("Uso: /cp admin <info|remove|list|count|save|reload> [argumentos]").color(RED));
             return;
         }
 
@@ -296,6 +304,8 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
             case "remove" -> handleAdminRemove(player, args);
             case "list" -> handleAdminList(player, args);
             case "count" -> handleAdminCount(player, args);
+            case "save" -> handleAdminSave(player, args);
+            case "reload" -> handleAdminReload(player, args);
             default -> player.sendMessage(Component.text("Subcomando invalido: " + args[1]).color(RED));
         }
     }
@@ -389,6 +399,68 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
         player.sendMessage(ComponentHelper.buildComponentChestCount(ownerName, (int) count));
     }
 
+    private void handleAdminSave(Player player, String[] args) {
+        if (args.length < 3) {
+            player.sendMessage(Component.text("Uso: /cp admin save <chests|config|all>").color(RED));
+            return;
+        }
+
+        switch (args[2].toLowerCase()) {
+            case "chests" -> {
+                chestProtectService.saveChests();
+                player.sendMessage(Component.text("Cofres guardados en disco.").color(GREEN));
+            }
+            case "config" -> {
+                configService.saveConfig();
+                player.sendMessage(Component.text("Configuracion guardada en disco.").color(GREEN));
+            }
+            case "all" -> {
+                chestProtectService.saveChests();
+                configService.saveConfig();
+                player.sendMessage(Component.text("Cofres y configuracion guardados en disco.").color(GREEN));
+            }
+            default ->
+                player.sendMessage(Component.text("Opcion invalida: " + args[2] + ". Usa chests, config o all.").color(RED));
+        }
+    }
+
+    private void handleAdminReload(Player player, String[] args) {
+        if (args.length < 3) {
+            player.sendMessage(Component.text("Uso: /cp admin reload <chests|config|all>").color(RED));
+            return;
+        }
+
+        switch (args[2].toLowerCase()) {
+            case "chests" -> {
+                chestProtectService.reloadChests();
+                player.sendMessage(Component.text("Cofres recargados desde disco.").color(GREEN));
+            }
+            case "config" -> {
+                configService.loadConfig();
+                try {
+                    chestProtectService.setKeyProtectChest(configService.createTool());
+                    player.sendMessage(Component.text("Configuracion recargada desde disco.").color(GREEN));
+                } catch (IllegalArgumentException e) {
+                    plugin.getComponentLogger().error(e.getMessage());
+                    player.sendMessage(Component.text("Error al recargar config: " + e.getMessage()).color(RED));
+                }
+            }
+            case "all" -> {
+                chestProtectService.reloadChests();
+                configService.loadConfig();
+                try {
+                    chestProtectService.setKeyProtectChest(configService.createTool());
+                    player.sendMessage(Component.text("Cofres y configuracion recargados desde disco.").color(GREEN));
+                } catch (IllegalArgumentException e) {
+                    plugin.getComponentLogger().error(e.getMessage());
+                    player.sendMessage(Component.text("Error al recargar config: " + e.getMessage()).color(RED));
+                }
+            }
+            default ->
+                player.sendMessage(Component.text("Opcion invalida: " + args[2] + ". Usa chests, config o all.").color(RED));
+        }
+    }
+
     private Chest getChestFromLook(Player player) {
         Block block = player.getTargetBlockExact(5);
         if (block == null) return null;
@@ -437,6 +509,8 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
             player.sendMessage(Component.text("/cp admin remove <uuid>").color(GREEN));
             player.sendMessage(Component.text("/cp admin list <jugador>").color(GREEN));
             player.sendMessage(Component.text("/cp admin count <jugador>").color(GREEN));
+            player.sendMessage(Component.text("/cp admin save <chests|config|all>").color(GREEN));
+            player.sendMessage(Component.text("/cp admin reload <chests|config|all>").color(GREEN));
         }
     }
 }
