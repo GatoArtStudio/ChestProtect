@@ -1,0 +1,11 @@
+name: ChestProtect
+description: $description
+prefix: ChestProtect
+version: '${version}'
+
+main: com.gatoartstudio.chestProtect.ChestProtect
+api-version: '26.1.2'
+load: STARTUP
+
+authors: [ GatoArtStudio x Crown Studio ]
+website: https://gatoartstudio.com
