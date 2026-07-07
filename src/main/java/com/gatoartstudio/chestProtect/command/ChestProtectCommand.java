@@ -15,6 +15,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -285,6 +286,7 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
         }
 
         chestProtectService.removeChestProtect(chestModel.getId());
+        returnKeyToPlayer(player);
         player.sendMessage(Component.text("Proteccion removida del cofre: " + chestModel.getId()).color(GREEN));
     }
 
@@ -347,6 +349,7 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
             }
 
             chestProtectService.removeChestProtect(uuid);
+            returnKeyToPlayer(player);
             player.sendMessage(Component.text("Proteccion removida del cofre: " + uuid).color(GREEN));
         } catch (IllegalArgumentException e) {
             player.sendMessage(Component.text("UUID invalido: " + args[2]).color(RED));
@@ -459,6 +462,15 @@ public class ChestProtectCommand implements CommandExecutor, TabCompleter {
             default ->
                 player.sendMessage(Component.text("Opcion invalida: " + args[2] + ". Usa chests, config o all.").color(RED));
         }
+    }
+
+    private void returnKeyToPlayer(Player player) {
+        ItemStack key = chestProtectService.getItemKeyProtectChest();
+        if (key == null) return;
+
+        ItemStack returnKey = key.clone();
+        returnKey.setAmount(1);
+        player.getInventory().addItem(returnKey);
     }
 
     private Chest getChestFromLook(Player player) {

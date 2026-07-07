@@ -28,7 +28,7 @@ public final class ChestProtect extends JavaPlugin {
                 new YamlChestStorage(this),
                 new YamlPluginConfigStorage(this)
         );
-        chestProtectService = new ChestProtectService(this, configService.getChestStorage());
+        chestProtectService = new ChestProtectService(this, configService);
 
         PluginHelper.registerEvents(new ChestBlockListener(chestProtectService));
         PluginHelper.registerEvents(new ChestEntityListener(chestProtectService));

@@ -23,3 +23,6 @@ permissions:
   chestprotect.admin:
     description: Permite usar comandos de administrador
     default: op
+  chestprotect.bypass:
+    description: Permite abrir cualquier cofre protegido ignorando las restricciones
+    default: op

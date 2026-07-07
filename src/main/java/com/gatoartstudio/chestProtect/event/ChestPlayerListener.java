@@ -29,7 +29,6 @@ public class ChestPlayerListener implements Listener {
 
     @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
-        ChestProtect.logger.info("ChestPlayerListener onPlayerInteract.");
         Player player = event.getPlayer();
 
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK)
@@ -87,6 +86,8 @@ public class ChestPlayerListener implements Listener {
             ChestModel chestModel = new ChestModel(newChestId, player.getUniqueId());
             boolean isAddedChest = chestProtectService.addChestProtect(chestModel);
             if (isAddedChest) {
+                keyItem.setAmount(keyItem.getAmount() - 1);
+                player.updateInventory();
                 player.sendMessage(Component.text("Cofre protegido con el ID: " + newChestId).color(TextColor.color(0x00ff00)));
                 return;
             }

@@ -2,6 +2,8 @@ package com.gatoartstudio.chestProtect.service;
 
 import com.gatoartstudio.chestProtect.core.ChestStorage;
 import com.gatoartstudio.chestProtect.model.ChestModel;
+import dev.lone.itemsadder.api.CustomStack;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Chest;
 import org.bukkit.block.DoubleChest;
@@ -22,13 +24,15 @@ import java.util.function.Consumer;
 public final class ChestProtectService {
     private final NamespacedKey keyProtectChestId;
     private final ChestStorage chestStorage;
+    private final ConfigService configService;
     // chestId, chest
     private final LinkedHashMap<UUID, ChestModel> chestsProtect = new LinkedHashMap<>();
     private @Nullable ItemStack keyProtectChest;
 
-    public ChestProtectService(JavaPlugin plugin, ChestStorage chestStorage) {
+    public ChestProtectService(JavaPlugin plugin, ConfigService configService) {
         this.keyProtectChestId = new NamespacedKey(plugin, "protect-chest-id");
-        this.chestStorage = chestStorage;
+        this.chestStorage = configService.getChestStorage();
+        this.configService = configService;
 
         for (ChestModel model : chestStorage.load()) {
             chestsProtect.put(model.getId(), model);
@@ -48,7 +52,20 @@ public final class ChestProtectService {
     }
 
     public boolean isItemKeyProtect(@NonNull ItemStack keyItem) {
-        return keyProtectChest != null && keyProtectChest.equals(keyItem);
+        try {
+            String toolId = configService.getPluginConfig().getToolId();
+            Material material = Material.matchMaterial(toolId);
+
+            if (material != null) {
+                return keyItem.getType() == material;
+            }
+
+            CustomStack customStack = CustomStack.byItemStack(keyItem);
+
+            return  customStack != null && customStack.getNamespacedID().equals(toolId);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public boolean addChestProtect(ChestModel chestModel) {

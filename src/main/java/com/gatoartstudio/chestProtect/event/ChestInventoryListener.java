@@ -27,7 +27,8 @@ public class ChestInventoryListener implements Listener {
             if (chestProtectService.isProtected(chest)) {
                 Player player = (Player) event.getPlayer();
                 if (!chestProtectService.isOwnerOfChestProtect(chest, player) &&
-                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player)) {
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player) &&
+                        !player.hasPermission("chestprotect.bypass")) {
                     event.setCancelled(true);
                 }
             }
@@ -38,7 +39,8 @@ public class ChestInventoryListener implements Listener {
             if (chestProtectService.isProtected(doubleChest)) {
                 Player player = (Player) event.getPlayer();
                 if (!chestProtectService.isOwnerOfChestProtect(doubleChest, player) &&
-                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player)) {
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player) &&
+                        !player.hasPermission("chestprotect.bypass")) {
                     event.setCancelled(true);
                 }
             }
@@ -78,7 +80,8 @@ public class ChestInventoryListener implements Listener {
             if (chestProtectService.isProtected(chest)) {
                 Player player = (Player) event.getWhoClicked();
                 if (!chestProtectService.isOwnerOfChestProtect(chest, player) &&
-                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player)) {
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player) &&
+                        !player.hasPermission("chestprotect.bypass")) {
                     event.setCancelled(true);
                 }
             }
@@ -89,7 +92,8 @@ public class ChestInventoryListener implements Listener {
             if (chestProtectService.isProtected(doubleChest)) {
                 Player player = (Player) event.getWhoClicked();
                 if (!chestProtectService.isOwnerOfChestProtect(doubleChest, player) &&
-                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player)) {
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player) &&
+                        !player.hasPermission("chestprotect.bypass")) {
                     event.setCancelled(true);
                 }
             }

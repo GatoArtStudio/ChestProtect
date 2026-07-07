@@ -30,6 +30,10 @@ public final class ConfigService {
         pluginConfigStorage.save(pluginConfig);
     }
 
+    public PluginConfig getPluginConfig() {
+        return pluginConfig;
+    }
+
     public ItemStack createTool() throws IllegalArgumentException {
         String id = pluginConfig.getToolId();
 
