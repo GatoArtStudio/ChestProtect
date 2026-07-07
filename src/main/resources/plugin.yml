@@ -9,3 +9,17 @@ load: STARTUP
 
 authors: [ GatoArtStudio x Crown Studio ]
 website: https://gatoartstudio.com
+
+commands:
+  chestprotect:
+    description: Comando principal de ChestProtect
+    aliases: [cp]
+    usage: /<command> <subcomando> [argumentos...]
+
+permissions:
+  chestprotect.use:
+    description: Permite usar comandos basicos de ChestProtect
+    default: true
+  chestprotect.admin:
+    description: Permite usar comandos de administrador
+    default: op

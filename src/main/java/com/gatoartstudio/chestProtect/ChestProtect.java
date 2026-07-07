@@ -1,5 +1,6 @@
 package com.gatoartstudio.chestProtect;
 
+import com.gatoartstudio.chestProtect.command.ChestProtectCommand;
 import com.gatoartstudio.chestProtect.config.YamlChestStorage;
 import com.gatoartstudio.chestProtect.config.YamlPluginConfigStorage;
 import com.gatoartstudio.chestProtect.event.*;
@@ -10,6 +11,8 @@ import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Objects;
 
 public final class ChestProtect extends JavaPlugin {
     public static final ComponentLogger logger = ComponentLogger.logger();
@@ -36,6 +39,10 @@ public final class ChestProtect extends JavaPlugin {
                 chestProtectService,
                 this
         ));
+
+        ChestProtectCommand chestProtectCommand = new ChestProtectCommand(chestProtectService);
+        Objects.requireNonNull(getCommand("chestprotect")).setExecutor(chestProtectCommand);
+        Objects.requireNonNull(getCommand("chestprotect")).setTabCompleter(chestProtectCommand);
 
         Plugin plugin = Bukkit.getPluginManager().getPlugin("ItemsAdder");
         if (plugin != null) {

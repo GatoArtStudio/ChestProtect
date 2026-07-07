@@ -1,5 +1,6 @@
 package com.gatoartstudio.chestProtect.helper;
 
+import com.gatoartstudio.chestProtect.model.ChestModel;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import org.jspecify.annotations.NonNull;
@@ -30,5 +31,25 @@ public final class ComponentHelper {
             }
         }
         return componentResponse;
+    }
+
+    public static @NonNull Component buildComponentChestList(String ownerName, List<ChestModel> chests) {
+        Component component = Component.text("Cofres de " + ownerName + ":").color(TextColor.color(0xFFE600))
+                .append(Component.newline());
+
+        for (ChestModel chest : chests) {
+            component = component
+                    .append(Component.text(" - " + chest.getId()).color(TextColor.color(0x3FFF00)))
+                    .append(Component.newline());
+        }
+
+        component = component
+                .append(Component.text("Total: " + chests.size()).color(TextColor.color(0x3FFF00)));
+        return component;
+    }
+
+    public static @NonNull Component buildComponentChestCount(String ownerName, int count) {
+        return Component.text(ownerName + " tiene " + count + " cofre(s) protegido(s).")
+                .color(TextColor.color(0x3FFF00));
     }
 }
