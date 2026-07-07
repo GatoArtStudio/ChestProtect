@@ -1,9 +1,9 @@
 package com.gatoartstudio.chestProtect.event;
 
-import com.gatoartstudio.chestProtect.ChestProtect;
 import com.gatoartstudio.chestProtect.service.ChestProtectService;
 import org.bukkit.block.Chest;
 import org.bukkit.block.DoubleChest;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryDragEvent;
@@ -21,69 +21,92 @@ public class ChestInventoryListener implements Listener {
 
     @EventHandler
     public void onInventoryOpen(InventoryOpenEvent event) {
-        ChestProtect.logger.info("ChestInventoryListener onInventoryOpen");
-
         InventoryHolder holder = event.getInventory().getHolder();
 
         if (holder instanceof Chest chest) {
-            ChestProtect.logger.info("InventoryOpenEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
+            if (chestProtectService.isProtected(chest)) {
+                Player player = (Player) event.getPlayer();
+                if (!chestProtectService.isOwnerOfChestProtect(chest, player) &&
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player)) {
+                    event.setCancelled(true);
+                }
+            }
             return;
         }
 
-        if (holder instanceof DoubleChest chest) {
-            ChestProtect.logger.info("InventoryOpenEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
-            return;
+        if (holder instanceof DoubleChest doubleChest) {
+            if (chestProtectService.isProtected(doubleChest)) {
+                Player player = (Player) event.getPlayer();
+                if (!chestProtectService.isOwnerOfChestProtect(doubleChest, player) &&
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player)) {
+                    event.setCancelled(true);
+                }
+            }
         }
     }
 
     @EventHandler
     public void onInventoryMoveItem(InventoryMoveItemEvent event) {
-        ChestProtect.logger.info("ChestInventoryListener onInventoryMoveItem");
+        InventoryHolder source = event.getSource().getHolder();
+        InventoryHolder destination = event.getDestination().getHolder();
 
-        InventoryHolder holder = event.getSource().getHolder();
-
-        if (holder instanceof Chest chest) {
-            ChestProtect.logger.info("InventoryMoveItemEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
+        if (source instanceof Chest chest && chestProtectService.isProtected(chest)) {
+            event.setCancelled(true);
             return;
         }
 
-        if (holder instanceof DoubleChest chest) {
-            ChestProtect.logger.info("InventoryMoveItemEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
+        if (source instanceof DoubleChest doubleChest && chestProtectService.isProtected(doubleChest)) {
+            event.setCancelled(true);
             return;
+        }
+
+        if (destination instanceof Chest chest && chestProtectService.isProtected(chest)) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (destination instanceof DoubleChest doubleChest && chestProtectService.isProtected(doubleChest)) {
+            event.setCancelled(true);
         }
     }
 
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
-        ChestProtect.logger.info("ChestInventoryListener onInventoryDrag");
-
         InventoryHolder holder = event.getInventory().getHolder();
 
         if (holder instanceof Chest chest) {
-            ChestProtect.logger.info("InventoryDragEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
+            if (chestProtectService.isProtected(chest)) {
+                Player player = (Player) event.getWhoClicked();
+                if (!chestProtectService.isOwnerOfChestProtect(chest, player) &&
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(chest, player)) {
+                    event.setCancelled(true);
+                }
+            }
             return;
         }
 
-        if (holder instanceof DoubleChest chest) {
-            ChestProtect.logger.info("InventoryDragEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
-            return;
+        if (holder instanceof DoubleChest doubleChest) {
+            if (chestProtectService.isProtected(doubleChest)) {
+                Player player = (Player) event.getWhoClicked();
+                if (!chestProtectService.isOwnerOfChestProtect(doubleChest, player) &&
+                        !chestProtectService.isPlayerOfPlayersAllowFromChestProtect(doubleChest, player)) {
+                    event.setCancelled(true);
+                }
+            }
         }
     }
 
     @EventHandler
     public void onInventoryPickupItem(InventoryPickupItemEvent event) {
-        ChestProtect.logger.info("ChestInventoryListener onInventoryPickupItem");
-
         InventoryHolder holder = event.getInventory().getHolder();
 
-        if (holder instanceof Chest chest) {
-            ChestProtect.logger.info("InventoryPickupItemEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
+        if (holder instanceof Chest chest && chestProtectService.isProtected(chest)) {
+            event.setCancelled(true);
             return;
         }
 
-        if (holder instanceof DoubleChest chest) {
-            ChestProtect.logger.info("InventoryPickupItemEvent: Block is chest, owner is {}.", chestProtectService.getChestData(chest, chestProtectService.getKeyProtectChestOwner()));
-            return;
+        if (holder instanceof DoubleChest doubleChest && chestProtectService.isProtected(doubleChest)) {
+            event.setCancelled(true);
         }
     }
 }
