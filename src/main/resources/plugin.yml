@@ -7,7 +7,7 @@ main: com.gatoartstudio.chestProtect.ChestProtect
 api-version: '26.1.2'
 load: STARTUP
 
-authors: [ GatoArtStudio x Crown Studio ]
+authors: [ GatoArtStudio ]
 website: https://gatoartstudio.com
 
 commands:
