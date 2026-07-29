@@ -1,10 +1,10 @@
 # ChestProtect
 
-A Minecraft Paper plugin (1.26.x) for chest protection with a configurable key item.
+A Minecraft Paper plugin (1.21+) for chest protection with a configurable key item.
 
 **Authors:** GatoArtStudio
 **Website:** https://gatoartstudio.com
-**Build:** Maven (`mvn clean package`) - Java 25, Paper API 26.1.2
+**Build:** Maven (`mvn clean package`) - Java 21, Paper API 1.21+
 
 ---
 
@@ -68,7 +68,7 @@ The `tool.id` can be a Minecraft material or an ItemsAdder custom item.
 
 ### Dependencies
 
-- **Paper API** 26.1.2+ (required)
+- **Paper API** 1.21+ (required)
 - **ItemsAdder API** 4.0.17 (optional)
 
 ---
@@ -77,7 +77,7 @@ The `tool.id` can be a Minecraft material or an ItemsAdder custom item.
 
 ### Descripcion
 
-ChestProtect es un plugin para Paper 1.26.x que permite a los jugadores proteger sus cofres usando un item configurable como llave. Los cofres protegidos solo pueden ser abiertos por el dueno y los jugadores que ellos autoricen explcitamente. Las explosiones, pistones, tolvas y la rotura estan bloqueados en los cofres protegidos.
+ChestProtect es un plugin para Paper 1.21+ que permite a los jugadores proteger sus cofres usando un item configurable como llave. Los cofres protegidos solo pueden ser abiertos por el dueno y los jugadores que ellos autoricen explcitamente. Las explosiones, pistones, tolvas y la rotura estan bloqueados en los cofres protegidos.
 
 ### Caracteristicas
 
@@ -133,5 +133,5 @@ tool:
 
 ### Dependencias
 
-- **Paper API** 26.1.2+ (requerido)
+- **Paper API** 1.21+ (requerido)
 - **ItemsAdder API** 4.0.17 (opcional)

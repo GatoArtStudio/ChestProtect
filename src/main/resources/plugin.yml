@@ -4,7 +4,7 @@ prefix: ChestProtect
 version: '${version}'
 
 main: com.gatoartstudio.chestProtect.ChestProtect
-api-version: '26.1.2'
+api-version: '1.21'
 load: STARTUP
 
 authors: [ GatoArtStudio ]

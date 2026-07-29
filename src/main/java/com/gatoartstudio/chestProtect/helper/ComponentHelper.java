@@ -3,13 +3,13 @@ package com.gatoartstudio.chestProtect.helper;
 import com.gatoartstudio.chestProtect.model.ChestModel;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
-import org.jspecify.annotations.NonNull;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.UUID;
 
 public final class ComponentHelper {
-    public static @NonNull Component buildComponentInfoOfChest(String ownerName, UUID chestId, List<String> playersAllowNames) {
+    public static @NotNull Component buildComponentInfoOfChest(String ownerName, UUID chestId, List<String> playersAllowNames) {
         Component componentResponse = Component.text("Información del cofre:").color(TextColor.color(0xff0000))
                 .append(Component.newline())
                 .append(Component.text("Owner: " + ownerName).color(TextColor.color(0x3FFF00)))
@@ -33,7 +33,7 @@ public final class ComponentHelper {
         return componentResponse;
     }
 
-    public static @NonNull Component buildComponentChestList(String ownerName, List<ChestModel> chests) {
+    public static @NotNull Component buildComponentChestList(String ownerName, List<ChestModel> chests) {
         Component component = Component.text("Cofres de " + ownerName + ":").color(TextColor.color(0xFFE600))
                 .append(Component.newline());
 
@@ -48,7 +48,7 @@ public final class ComponentHelper {
         return component;
     }
 
-    public static @NonNull Component buildComponentChestCount(String ownerName, int count) {
+    public static @NotNull Component buildComponentChestCount(String ownerName, int count) {
         return Component.text(ownerName + " tiene " + count + " cofre(s) protegido(s).")
                 .color(TextColor.color(0x3FFF00));
     }

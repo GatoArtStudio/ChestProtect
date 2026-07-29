@@ -12,8 +12,8 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -47,11 +47,11 @@ public final class ChestProtectService {
         return keyProtectChestId;
     }
 
-    public void setKeyProtectChest(@NonNull ItemStack keyProtectChest) {
+    public void setKeyProtectChest(@NotNull ItemStack keyProtectChest) {
         this.keyProtectChest = keyProtectChest;
     }
 
-    public boolean isItemKeyProtect(@NonNull ItemStack keyItem) {
+    public boolean isItemKeyProtect(@NotNull ItemStack keyItem) {
         try {
             String toolId = configService.getPluginConfig().getToolId();
             Material material = Material.matchMaterial(toolId);
