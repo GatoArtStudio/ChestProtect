@@ -5,11 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.gatoartstudio</groupId>
-    <artifactId>chest-protect</artifactId>
+    <artifactId>ChestProtect</artifactId>
     <version>1.1.0</version>
     <packaging>jar</packaging>
 
-    <name>chest-protect</name>
+    <name>ChestProtect</name>
 
     <properties>
         <java.version>25</java.version>
